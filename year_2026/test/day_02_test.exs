@@ -12,8 +12,10 @@ defmodule Day02Test do
     assert Day02.count("vvvvvv") == 35
   end
 
-  @tag :skip
-  test "it can solve part two" do
-    assert Day02.part_two(InputTestFile) == nil
+  test "it can compute max distance" do
+    assert Day02.max("rybryb") == 32
+    assert Day02.max("vrvbvg") == 33
+    assert Day02.max("groovyyoyo") == 55
+    assert Day02.max("roygbvroygbvroygbv") == 103
   end
 end

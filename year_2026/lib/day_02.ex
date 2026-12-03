@@ -5,8 +5,10 @@ defmodule Day02 do
     |> count()
   end
 
-  def part_two(_input \\ InputFile) do
-
+  def part_two(input \\ InputFile) do
+    input.contents_of(2)
+    |> String.trim_trailing()
+    |> max()
   end
 
   def count(program) do
@@ -17,6 +19,14 @@ defmodule Day02 do
     |> Enum.chunk_every(2, 1, :discard)
     |> Enum.map(&distance/1)
     |> Enum.reduce(&Kernel.+/2)
+  end
+
+  def max(program) do
+    program
+    |> String.split("", trim: true)
+    |> Enum.sort_by(fn c -> distance([0, translate(c)]) end, :desc)
+    |> Enum.join()
+    |> count()
   end
 
   defp distance([a, b]) when a < b, do: b - a
