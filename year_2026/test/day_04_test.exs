@@ -18,4 +18,23 @@ defmodule Day04Test do
     assert Day04.min("??b?????") == 1
     assert Day04.min("???") == 1
   end
+
+  test "it can match instructions to a pattern" do
+    assert Day04.match?("rv", "rv")
+    assert Day04.match?("rv", "rvrv")
+    assert Day04.match?("rv", "rvr?")
+    assert Day04.match?("r", "??r???")
+    refute Day04.match?("rg", "rgrv")
+  end
+
+  test "it can expand operations" do
+    assert Day04.expand("r", "?") == ["r", "or", "yr", "gr", "br", "vr"]
+    assert Day04.expand("o", "?") == ["o", "ro", "yo", "go", "bo", "vo"]
+    assert Day04.expand("y", "?") == ["y", "ry", "oy", "gy", "by", "vy"]
+    assert Day04.expand("g", "?") == ["g", "rg", "og", "yg", "bg", "vg"]
+    assert Day04.expand("b", "?") == ["b", "rb", "ob", "yb", "gb", "vb"]
+    assert Day04.expand("v", "?") == ["v", "rv", "ov", "yv", "gv", "bv"]
+    assert Day04.expand("r", "r") == "r"
+    assert Day04.expand("r", "y") == "yr"
+  end
 end
