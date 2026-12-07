@@ -6,7 +6,7 @@ defmodule Day03Test do
   end
 
   test "it can solve part two" do
-    assert Day03.part_two(InputTestFile) == nil
+    assert Day03.part_two(InputTestFile) == 50
   end
 
   test "it can build pairs" do

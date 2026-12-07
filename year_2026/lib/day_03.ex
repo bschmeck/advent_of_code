@@ -14,7 +14,12 @@ defmodule Day03 do
     |> Enum.map(&(String.split(&1, "", trim: true)))
     |> Grid.build()
 
-    Enum.count(grid.map, fn {_pt, v} -> v == "#" end)
+    Enum.filter(grid.map, fn {_pt, v} -> v == "#" end)
+    |> Enum.map(fn {pt, _v} -> pt end)
+    |> Enum.sort()
+    |> pairs()
+    |> Enum.filter(fn {{x1, y1}, {x2, y2}} -> x1 < x2 && y1 <= y2 end)
+    |> Enum.count(fn {a, b} -> square?(grid, a, b) end)
   end
 
   def possibles(grid, row) do
