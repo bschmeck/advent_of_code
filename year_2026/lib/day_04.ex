@@ -5,8 +5,10 @@ defmodule Day04 do
     |> Enum.reduce(&Kernel.+/2)
   end
 
-  def part_two(_input \\ InputFile) do
-
+  def part_two(input \\ InputFile) do
+    input.contents_of(4, :stream)
+    |> Enum.join()
+    |> min()
   end
 
   def min(barcode) do
