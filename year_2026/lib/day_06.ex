@@ -5,8 +5,41 @@ defmodule Day06 do
     |> find_center()
   end
 
-  def part_two(_input \\ InputFile) do
+  def part_two(input \\ InputFile, pt1 \\ {47, 30}, pt2 \\ {29, 59}, pt3 \\ {56, 35}, dest \\ "2026") do
+    input.contents_of(6, :stream)
+    |> Enum.reduce(%{}, fn line, lights -> wire(line, lights) end)
+    |> locate(dest, pt1, pt2, pt3)
+    |> MapSet.to_list()
+    |> Kernel.hd()
+  end
 
+  def locate(map, id, pt1, pt2, pt3) do
+    map
+    |> distances([id], %{id => 0}, 0, 0, 0)
+    |> Enum.zip([pt1, pt2, pt3])
+    |> Enum.map(fn {delta, {x, y}} ->
+      (for x <- 0..delta, do: [{x, delta - x}, {-x, delta - x}, {x, x - delta}, {-x, x - delta}])
+      |> List.flatten
+      |> Enum.uniq
+      |> Enum.map(fn {dx, dy} -> {x + dx, y + dy} end)
+      |> MapSet.new()
+    end)
+    |> Enum.reduce(&MapSet.intersection/2)
+  end
+
+  def distances(_map, _ids, _seen, d1, d2, d3) when d1 > 0 and d2 > 0 and d3 > 0, do: [d1, d2, d3]
+  def distances(map, ids, seen, _d1, _d2, _d3) do
+    new_seen = ids |> Enum.reduce(seen, fn id, d ->
+      prev = Map.get(d, id)
+      map
+      |> Map.get(id)
+      |> Enum.map(fn conn -> {conn, prev + 1} end)
+      |> Enum.into(%{})
+      |> Map.merge(d, fn _k, v1, v2 -> Enum.min([v1, v2]) end)
+    end)
+
+    new_ids = Enum.flat_map(ids, fn id -> Map.get(map, id) |> MapSet.to_list() end) |> MapSet.new() |> MapSet.difference(MapSet.new(Map.keys(seen)))
+    distances(map, new_ids, new_seen, Map.get(new_seen, "1", 0), Map.get(new_seen, "2", 0), Map.get(new_seen, "3", 0))
   end
 
   def find_center(map) do
