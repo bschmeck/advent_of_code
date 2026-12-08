@@ -11,8 +11,15 @@ defmodule Day05 do
     |> Enum.reduce(&Kernel.+/2)
   end
 
-  def part_two(_input \\ InputFile) do
-
+  def part_two(input \\ InputFile) do
+    input.contents_of(5)
+    |> String.trim()
+    |> String.split(" ")
+    |> Enum.map(&(String.trim(&1, "[")))
+    |> Enum.map(&(String.trim(&1, "]")))
+    |> Enum.map(&parse_op/1)
+    |> explore([0], MapSet.new([0]))
+    |> Enum.reduce(&Kernel.+/2)
   end
 
   def parse_op("oct"), do: octal()
@@ -26,9 +33,9 @@ defmodule Day05 do
     end
   end
 
-  def append(val), do: fn state -> state * 10 + val end
+  def append(val), do: fn state -> state * 10 + val |> limit(state) end
 
-  def mult(val), do: fn state -> state * val end
+  def mult(val), do: fn state -> state * val |> limit(state) end
 
   def divide(val), do: fn state -> div(state, val) end
 
@@ -54,12 +61,25 @@ defmodule Day05 do
     state
     |> Integer.to_string(8)
     |> String.to_integer()
+      |> limit(state)
       end
   end
 
   def backspace, do: fn state -> div(state, 10) end
 
+  def limit(n, old) when n > 9999, do: old
+  def limit(n, _old), do: n
+
   def permute(l) do
     for x <- l, y <- l, z <-l, do: x.(y.(z.(0)))
+  end
+
+  def explore(_ops, [], seen), do: MapSet.to_list(seen)
+  def explore(ops, states, seen) do
+    states = states
+    |> Enum.flat_map(fn s -> Enum.map(ops, fn op -> op.(s) end) end)
+    |> Enum.reject(&(MapSet.member?(seen, &1)))
+
+    explore(ops, states, MapSet.union(seen, MapSet.new(states)))
   end
 end
