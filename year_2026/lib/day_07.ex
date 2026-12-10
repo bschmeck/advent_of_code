@@ -28,7 +28,7 @@ defmodule Day07 do
     end)
 
     known = Enum.map(known, fn {key, {:is, pt}} -> {key, pt} end) |> Enum.into(%{})
-    {known, unknown} = reduce(known, unknown, [], Enum.count(known))
+    {known, _unknown} = reduce(known, unknown, [], Enum.count(known))
     Map.get(known, "X") |> IO.inspect
     Map.get(known, "QJWK") |> IO.inspect
     Map.get(known, "KFN") |> IO.inspect
