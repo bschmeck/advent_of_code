@@ -12,7 +12,15 @@ defmodule Day08 do
     |> String.slice(start - 1, len)
   end
 
-  def part_two(_input \\ InputFile) do
+  def part_two(input \\ InputFile) do
+    [seed, start, len] = input.contents_of(8, :stream)
+    |> Enum.map(&String.trim/1)
+    |> Enum.map(&String.split(&1, ": "))
+    |> Enum.map(fn [_, val] -> val end)
+
+    _seed = seed
+    _start = String.to_integer(start) + 100_000_000_000_000
+    _len = String.to_integer(len)
 
   end
 
