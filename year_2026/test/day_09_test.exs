@@ -5,9 +5,8 @@ defmodule Day09Test do
     assert Day09.part_one(InputTestFile) == 290521
   end
 
-  @tag :skip
   test "it can solve part two" do
-    assert Day09.part_two(InputTestFile) == nil
+    assert Day09.part_two(InputTestFile) == 662985
   end
 
   test "it can compute cost" do

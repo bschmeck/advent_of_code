@@ -6,8 +6,23 @@ defmodule Day09 do
     |> score()
   end
 
-  def part_two(_input \\ InputFile) do
+  def part_two(input \\ InputFile) do
+    input.contents_of(9, :stream)
+    |> Grid.build(fn line -> String.split(line, "", trim: true) end)
+    |> deduce()
+    |> option_count()
+    #|> Enum.product()
+  end
 
+  def option_count(grid) do
+    grid.map
+    |> Enum.filter(fn {_, v} -> v == "." end)
+    |> Enum.map(fn {{x, y}, _} ->
+      adj = [{-1, 0}, {0, -1}, {1, 0}, {0, 1}]
+      |> Enum.map(fn {dx, dy} -> Grid.at(grid, {x + dx, y + dy}) end)
+      |> shapes()
+      #|> Enum.count()
+    end)
   end
 
   def score(%Grid{map: map}) do
