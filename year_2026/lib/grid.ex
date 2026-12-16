@@ -16,6 +16,10 @@ defmodule Grid do
     %__MODULE__{width: max_x + 1, height: max_y + 1, map: points}
   end
 
+  def update(%__MODULE__{} = grid, pt, val) do
+    %__MODULE__{grid | map: Map.put(grid.map, pt, val)}
+  end
+
   def at(%__MODULE__{map: map}, pt), do: Map.get(map, pt)
 
   def row(%__MODULE__{width: w}, y), do: for(x <- 0..w-1, do: {x, y})
