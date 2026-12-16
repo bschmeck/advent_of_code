@@ -3,12 +3,16 @@ defmodule Day10 do
     input.contents_of(10)
     |> String.split("\n\n")
     |> Enum.map(&build/1)
-    |> Enum.map(&count/1)
+    |> Enum.map(fn grid -> count(grid, &walk/2) end)
     |> Enum.product()
   end
 
-  def part_two(_input \\ InputFile) do
-
+  def part_two(input \\ InputFile) do
+    input.contents_of(10)
+    |> String.split("\n\n")
+    |> Enum.map(&build/1)
+    |> Enum.map(fn grid -> count(grid, &broadcast/2) end)
+    |> Enum.product()
   end
 
   def build(str) do
@@ -17,14 +21,15 @@ defmodule Day10 do
     |> Grid.build(fn row -> String.split(row, "", trim: true) end)
   end
 
-  def count(grid) do
+  def count(grid, func) do
     grid.map
     |> Enum.filter(fn {_pt, val} -> val == "S" end)
     |> Enum.map(fn {pt, _val} -> pt end)
-    |> walk(grid)
+    |> func.(grid)
     |> Enum.sum()
-
   end
+
+  def broadcast(locs, grid), do: 12
 
   def walk(locs, grid), do: walk(locs, grid, 0, [], [])
   def walk([], _grid, _n, [], final), do: final
