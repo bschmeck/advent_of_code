@@ -1,9 +1,50 @@
 defmodule Day11 do
   def part_one(input \\ InputFile) do
-
+    input.contents_of(11, :stream)
+    |> Enum.map(&parse/1)
+    |> Enum.reduce(2026, fn f, acc -> f.(acc) end)
   end
 
   def part_two(_input \\ InputFile) do
 
+  end
+
+  def parse(str) do
+    String.split(str, " ", trim: true)
+    |> Enum.map(fn chunk ->
+      case Integer.parse(chunk) do
+        {i, ""} -> i
+        {_i, _} -> chunk
+        :error -> chunk
+      end
+    end)
+    |> build()
+  end
+
+  def build(["acc", "=", "acc", "+", val]), do: fn acc -> acc + val end
+  def build(["acc", "=", "acc", "+", val, "if", "acc", ">", criteria]) do
+    fn
+      acc when acc > criteria -> acc + val
+      acc -> acc
+    end
+  end
+  def build(["acc", "=", "acc", "+", val, "if", "acc", "<", criteria]) do
+    fn
+      acc when acc < criteria -> acc + val
+      acc -> acc
+    end
+  end
+  def build(["acc", "=", val, "-", "acc"]), do: fn acc -> val - acc end
+  def build(["acc", "=", val, "-", "acc", "if", "acc", ">", criteria]) do
+    fn
+      acc when acc > criteria -> val - acc
+      acc -> acc
+    end
+  end
+  def build(["acc", "=", val, "-", "acc", "if", "acc", "<", criteria]) do
+    fn
+      acc when acc < criteria -> val - acc
+      acc -> acc
+    end
   end
 end
