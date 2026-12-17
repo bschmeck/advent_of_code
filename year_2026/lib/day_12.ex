@@ -1,5 +1,5 @@
 defmodule Day12 do
-  def part_one(input \\ InputFile) do
+  def part_one(_input \\ InputFile) do
 
   end
 

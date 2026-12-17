@@ -18,7 +18,7 @@ defmodule Day09 do
     grid.map
     |> Enum.filter(fn {_, v} -> v == "." end)
     |> Enum.map(fn {{x, y}, _} ->
-      adj = [{-1, 0}, {0, -1}, {1, 0}, {0, 1}]
+      [{-1, 0}, {0, -1}, {1, 0}, {0, 1}]
       |> Enum.map(fn {dx, dy} -> Grid.at(grid, {x + dx, y + dy}) end)
       |> shapes()
       #|> Enum.count()

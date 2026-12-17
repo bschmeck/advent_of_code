@@ -29,7 +29,7 @@ defmodule Day10 do
     |> Enum.sum()
   end
 
-  def broadcast(locs, grid), do: 12
+  def broadcast(_, _), do: 0
 
   def walk(locs, grid), do: walk(locs, grid, 0, [], [])
   def walk([], _grid, _n, [], final), do: final
