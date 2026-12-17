@@ -6,7 +6,11 @@ defmodule Day11 do
   end
 
   def part_two(_input \\ InputFile) do
-
+    input.contents_of(11, :stream)
+    |> Enum.map(&parse_rev/1)
+    |> Enum.reverse()
+    |> Enum.reduce([2026], fn f, acc -> step_back(f, acc) end)
+    |> Enum.count()
   end
 
   def parse(str) do
@@ -19,6 +23,18 @@ defmodule Day11 do
       end
     end)
     |> build()
+  end
+
+  def parse_rev(str) do
+    String.split(str, " ", trim: true)
+    |> Enum.map(fn chunk ->
+      case Integer.parse(chunk) do
+        {i, ""} -> i
+        {_i, _} -> chunk
+        :error -> chunk
+      end
+    end)
+    |> build_rev()
   end
 
   def build(["acc", "=", "acc", "+", val]), do: fn acc -> acc + val end
@@ -42,6 +58,33 @@ defmodule Day11 do
     end
   end
   def build(["acc", "=", val, "-", "acc", "if", "acc", "<", criteria]) do
+    fn
+      acc when acc < criteria -> val - acc
+      acc -> acc
+    end
+  end
+
+  def build_rev(["acc", "=", "acc", "+", val]), do: fn acc -> acc - val end
+  def build_rev(["acc", "=", "acc", "+", val, "if", "acc", ">", criteria]) do
+    fn
+      acc when acc > criteria -> acc + val
+      acc -> acc
+    end
+  end
+  def build_rev(["acc", "=", "acc", "+", val, "if", "acc", "<", criteria]) do
+    fn
+      acc when acc < criteria -> acc + val
+      acc -> acc
+    end
+  end
+  def build_rev(["acc", "=", val, "-", "acc"]), do: fn acc -> val - acc end
+  def build_rev(["acc", "=", val, "-", "acc", "if", "acc", ">", criteria]) do
+    fn
+      acc when acc > criteria -> val - acc
+      acc -> acc
+    end
+  end
+  def build_rev(["acc", "=", val, "-", "acc", "if", "acc", "<", criteria]) do
     fn
       acc when acc < criteria -> val - acc
       acc -> acc
